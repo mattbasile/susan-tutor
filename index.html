@@ -177,6 +177,19 @@ details[open] .faq-arrow { transform: rotate(180deg); }
 .contact .lede { font-size: 17px; color: var(--text); margin-bottom: 36px; }
 .contact-alt { margin-top: 28px; text-align: center; font-size: 15px; color: var(--muted); }
 .contact-alt a { font-weight: 700; }
+.form-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 32px; }
+.contact-form { display: flex; flex-direction: column; gap: 22px; }
+.hp-field { position: absolute; left: -9999px; }
+.form-group { border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px 22px; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.form-group legend { font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 8px; }
+.field-row { display: flex; gap: 16px; }
+.field-row .field { flex: 1; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field > span { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.contact-form input, .contact-form textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: 16px; color: #22333a; }
+.contact-form textarea { resize: vertical; }
+.form-submit { border: none; cursor: pointer; margin-top: 4px; }
+@media (max-width: 560px) { .field-row { flex-direction: column; } }
 
 /* Footer */
 .site-footer { background: var(--dark); color: #b9cfd0; }
@@ -301,7 +314,7 @@ details[open] .faq-arrow { transform: rotate(180deg); }
   <section class="hero-grid wrap">
     <div class="hero-copy">
       <p class="kicker">Serving Cambridge &amp; Belmont</p>
-      <h1>Supporting Students in Middle &amp; High School Math</h1>
+      <h1>Math tutoring for Middle &amp; High School Students</h1>
       <p>Middle and high school math curriculum material moves quickly. A student may leave math class without a full understanding of the subject matter. His or her confidence may slip. Homework procrastination may set in. It can be challenging to then catch up and regain confidence.</p>
       <p>As an experienced, patient, and encouraging former classroom math teacher, I am a patient resource available to help — answer questions, offer alternative explanations, provide supplemental and reinforcing exercises, fill in any gaps from material not previously mastered sufficiently.</p>
       <div class="hero-ctas">
@@ -325,7 +338,8 @@ details[open] .faq-arrow { transform: rotate(180deg); }
         <article class="card">
           <div class="card-icon">✎</div>
           <h3>Homework Coaching</h3>
-          <p>Guide student through homework problems with tips, patterns/exceptions identification, and provide additional problems for quick reinforcement.</p>
+          <p>Guide student through homework problems with tips, ADHD/dyslexia strategies, patterns/exceptions identification, and
+            provide additional problems for quick reinforcement.</p>
         </article>
         <article class="card">
           <div class="card-icon">✓</div>
@@ -365,7 +379,11 @@ details[open] .faq-arrow { transform: rotate(180deg); }
         <h2>About Susan</h2>
         <p>My background is in math education and data quality analysis. The most gratifying outcomes of my professional work have been engaging with students toward their success in mathematics coursework.</p>
         <p>I have taught middle and high school mathematics in public schools (full-time, classroom) and community college (adjunct, classroom). As well, I have tutored students privately in libraries, cafés, and their homes.</p>
-        <p>I am earnestly aware of the critical leap from operational arithmetic to the abstraction of algebra. When that leap goes well, I firmly believe that students acquire a confidence which poises them for enhanced success in all subjects of their academic and professional future. That being my creed, I am eager to support student mastery of algebraic material — while guiding students through concepts and problem solving at all levels of secondary mathematics through Pre-Calculus.</p>
+        <p>I am earnestly aware of the critical leap from operational arithmetic to the abstraction of algebra. When that leap
+          goes well, I firmly believe that students acquire a confidence which poises them for enhanced success in all subjects
+          of their academic and professional future. That being my creed, I am eager to support student mastery of algebraic
+          material — while guiding students through concepts and problem solving at all levels of secondary mathematics through
+          Calculus.</p>
       </div>
     </div>
   </section>
@@ -475,15 +493,76 @@ details[open] .faq-arrow { transform: rotate(180deg); }
         <summary>How does payment work?<span class="faq-arrow">▼</span></summary>
         <p class="faq-body">Payment is at beginning of session (to ensure when time is over, we don't forget ☺). Cash (preferred) or Venmo.</p>
       </details>
+      <details>
+        <summary>What is the cancellation policy?<span class="faq-arrow">▼</span></summary>
+        <p class="faq-body">
+          When there is need to cancel, please notify me via email at least two hours before scheduled session.
+          No shows will be charged $50 for lost opportunity to other students and inconvenience
+        </p>
+      </details>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="section-pad">
       <h2>Contact</h2>
-      <p class="lede">Please book a consultation to discuss your needs and how I can help.</p>
+      <p class="lede">Send a note to discuss your needs and how I can help. I'll get back to you to set up a time.</p>
       <div class="form-card">
-        <div class="calendly-inline-widget" data-url="https://calendly.com/sricema/15min?hide_event_type_details=1&amp;hide_gdpr_banner=1" style="min-width:320px;height:700px"></div>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" class="contact-form">
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp-field"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+
+          <fieldset class="form-group">
+            <legend>Parent / Caretaker</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>First Name</span>
+                <input type="text" name="parent_first_name" autocomplete="given-name" required />
+              </label>
+              <label class="field">
+                <span>Last Name</span>
+                <input type="text" name="parent_last_name" autocomplete="family-name" required />
+              </label>
+            </div>
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" name="parent_phone" autocomplete="tel" required />
+            </label>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Student</legend>
+            <label class="field">
+              <span>First Name</span>
+              <input type="text" name="student_first_name" required />
+            </label>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>School</legend>
+            <label class="field">
+              <span>School</span>
+              <input type="text" name="student_school" required />
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Grade</span>
+                <input type="text" name="student_grade" required />
+              </label>
+              <label class="field">
+                <span>Course</span>
+                <input type="text" name="student_course" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>Message</span>
+            <textarea name="message" rows="5"></textarea>
+          </label>
+
+          <button type="submit" class="btn form-submit">Send Message</button>
+        </form>
       </div>
       <p class="contact-alt">Or email directly: <a href="mailto:susan@portersquaremath.com">susan@portersquaremath.com</a></p>
     </div>
@@ -525,23 +604,6 @@ document.getElementById('t-prev').addEventListener('click', () => { paused = tru
 document.getElementById('t-next').addEventListener('click', () => { paused = true; show(current + 1); });
 dots.forEach((d, n) => d.addEventListener('click', () => { paused = true; show(n); }));
 setInterval(() => { if (!paused) show(current + 1); }, 8000);
-
-// Load Calendly only when the contact section nears the viewport
-const contact = document.getElementById('contact');
-const loadCalendly = () => {
-  const s = document.createElement('script');
-  s.src = 'https://assets.calendly.com/assets/external/widget.js';
-  s.async = true;
-  document.head.appendChild(s);
-};
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) { io.disconnect(); loadCalendly(); }
-  }, { rootMargin: '600px' });
-  io.observe(contact);
-} else {
-  loadCalendly();
-}
 </script>
 </body>
 </html>
