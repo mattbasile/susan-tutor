@@ -142,7 +142,7 @@
   </section>
 
   <section id="help">
-    <div class="wrap section-pad">
+    <div class="wrap section-pad-sm ">
       <h2>Ways I Can Help</h2>
       <div class="help-grid">
         <article class="card">
@@ -474,10 +474,25 @@ setInterval(() => { if (!paused) show(current + 1); }, 8000);
       setError(phone, '');
       return true;
     };
+    // Live-format a US phone number as (123) 456-7890, keeping the cursor at the end.
+    const formatPhone = digits => {
+      let d = digits.replace(/\D/g, '');
+      if (d.length && d[0] === '1') d = d.slice(1); // drop US country code
+      d = d.slice(0, 10);
+      if (d.length > 6) return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+      if (d.length > 3) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+      if (d.length > 0) return '(' + d;
+      return '';
+    };
+    phone.addEventListener('input', () => {
+      const atEnd = phone.selectionStart === phone.value.length;
+      phone.value = formatPhone(phone.value);
+      if (atEnd) phone.setSelectionRange(phone.value.length, phone.value.length);
+      if (phone.getAttribute('aria-invalid') === 'true') checkPhone();
+    });
     email.addEventListener('blur', checkEmail);
     phone.addEventListener('blur', checkPhone);
     email.addEventListener('input', () => { if (email.getAttribute('aria-invalid') === 'true') checkEmail(); });
-    phone.addEventListener('input', () => { if (phone.getAttribute('aria-invalid') === 'true') checkPhone(); });
     contactForm.addEventListener('submit', e => {
       const okPhone = checkPhone();
       const okEmail = checkEmail();

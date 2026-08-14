@@ -31,6 +31,7 @@ input, textarea { font-family: inherit; }
 input:focus, textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
 .wrap { max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 .section-pad { padding-top: 84px; padding-bottom: 84px; }
+.section-pad-sm { padding-top: 32px; padding-bottom: 84px; }
 .kicker { color: var(--teal); font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
 .btn { display: inline-block; text-decoration: none; background: var(--teal); color: #fff; padding: 15px 26px; border-radius: 6px; font-weight: 700; font-size: 16px; text-align: center; text-wrap: balance; }
 .btn:hover { background: var(--teal-dark); color: #fff; }
